@@ -5,64 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | VJM Global</title>
   <meta name="description" content="VJM Global offers accounting, tax and business advisory services.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap">
   <style>
-:root { --navy: #0b2545; --accent: #c8611a; --light: #f4f6fa; --text: #222b38; }
+:root { --navy: #06316b; --deep: #0b1530; --ink: #1c2a44; --gold: #ffb400; --tint: #f5f8fd; --line: #dfe6f1; --muted: #5a6780; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: "Segoe UI", Arial, sans-serif; color: var(--text); line-height: 1.6; }
-.container { width: min(1100px, 92%); margin: 0 auto; }
-a { color: var(--accent); }
-h1, h2, h3 { line-height: 1.25; margin-bottom: .6rem; }
-p { margin-bottom: 1rem; }
+body { font-family: "Figtree", "Segoe UI", Arial, sans-serif; color: var(--ink); line-height: 1.6; background: #fff; }
+h1, h2, h3, h4 { font-family: "Manrope", "Segoe UI", Arial, sans-serif; line-height: 1.2; }
+a { color: var(--navy); }
+.container { width: min(1240px, 92%); margin: 0 auto; }
 
-.site-header { background: #fff; border-bottom: 1px solid #e3e7ee; position: sticky; top: 0; z-index: 10; }
-.nav-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: .9rem 0; }
-.logo { font-size: 1.4rem; font-weight: 700; color: var(--navy); text-decoration: none; }
-.logo span { color: var(--accent); }
-#nav { display: flex; gap: 1.5rem; }
-#nav a { color: var(--navy); text-decoration: none; font-weight: 500; border-bottom: 2px solid transparent; }
-#nav a:hover, #nav a.active { border-color: var(--accent); }
-.menu-btn { display: none; background: none; border: 0; font-size: 1.6rem; cursor: pointer; }
+.site-header { background: #fff; position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 8px rgba(11, 21, 48, .08); }
+.nav-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; min-height: 76px; gap: 1rem; }
+.logo img { display: block; width: 260px; max-width: 58vw; height: auto; }
+#nav { display: flex; align-items: center; gap: 1.8rem; }
+#nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: .95rem; }
+#nav a:hover, #nav a.active { color: var(--navy); box-shadow: 0 2px 0 var(--gold); }
+.btn { display: inline-block; background: linear-gradient(135deg, #ffd23f, var(--gold)); color: var(--deep); border-radius: 50px; padding: .8rem 1.7rem; font-weight: 700; text-decoration: none; }
+#nav a.btn, #nav a.btn:hover { box-shadow: none; color: var(--deep); }
+.menu-btn { display: none; background: none; border: 0; font-size: 1.7rem; cursor: pointer; color: var(--ink); }
 
-.hero { background: var(--navy); color: #fff; padding: 4rem 0; }
-.hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
-.page-title { background: var(--navy); color: #fff; padding: 2.5rem 0; }
-.section { padding: 3rem 0; }
-.split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: start; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin: 1rem 0 2rem; }
-.stack { display: grid; gap: 1rem; }
-.card { background: var(--light); border-radius: 8px; padding: 1.4rem; }
-.checks { list-style: none; }
-.checks li::before { content: "\2713"; color: var(--accent); margin-right: .6rem; }
-.btn { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 5px; padding: .75rem 1.4rem; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.hero { position: relative; overflow: hidden; color: #fff; padding: 4.5rem 0 5rem;
+  background: radial-gradient(circle at 68% 45%, #1d4fa8 0, transparent 42%), var(--deep); }
+.hero::before, .hero::after { content: ""; position: absolute; border: 1px solid rgba(111, 214, 255, .35); border-radius: 50%; pointer-events: none; }
+.hero::before { width: 640px; height: 250px; left: 38%; top: 8%; transform: rotate(-24deg); }
+.hero::after { width: 520px; height: 520px; left: 46%; top: 4%; border-style: dashed; opacity: .5; }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr minmax(0, 540px); gap: 3.5rem; align-items: start; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .8rem; }
+.hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.1rem); margin-bottom: 1rem; }
+.lead { font-size: 1.08rem; max-width: 34rem; margin-bottom: 1.8rem; color: #e3eaf8; }
+.contact-list { list-style: none; margin-bottom: 1.6rem; }
+.contact-list li { margin-bottom: .35rem; }
+.contact-list a { color: #fff; }
+.social { display: flex; gap: .7rem; flex-wrap: wrap; }
+.social a { color: #fff; text-decoration: none; font-size: .85rem; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; padding: .35rem .8rem; }
+.social a:hover { background: #fff; color: var(--deep); }
+.form-frame { background: var(--navy); padding: 12px; border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
 
 /* Zoho form styling */
-.crmWebToEntityForm { background: #fff; color: var(--text); border-radius: 10px; padding: 1.6rem; box-shadow: 0 8px 28px rgba(11, 37, 69, .18); text-align: left; }
-.zcwf_title { font-size: 1.3rem; font-weight: 700; }
-.zcwf_row { margin-top: .8rem; }
-.zcwf_col_lab { font-size: .9rem; font-weight: 600; }
-.crmWebToEntityForm input[type="text"], .crmWebToEntityForm textarea, .crmWebToEntityForm select { width: 100%; font: inherit; padding: .55rem; border: 1px solid #c5ccd8; border-radius: 5px; }
-.crmWebToEntityForm textarea { resize: vertical; min-height: 5rem; }
-.crmWebToEntityForm select[multiple] { min-height: 9rem; }
-.zcwf_button { font: inherit; font-weight: 600; padding: .6rem 1.3rem; border: 1px solid #c5ccd8; border-radius: 5px; cursor: pointer; }
-.zcwf_button.formsubmit { background: var(--accent); border-color: var(--accent); color: #fff; margin-right: .5rem; }
+.crmWebToEntityForm { background: #fff; color: var(--ink); border-radius: 6px; padding: 2rem; }
+.crmWebToEntityForm form { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
+.zcwf_title, .zcwf_row, .crmWebToEntityForm form > span, .crmWebToEntityForm form > div { grid-column: 1 / -1; }
+.crmWebToEntityForm form > .zcwf_row:nth-of-type(2), .crmWebToEntityForm form > .zcwf_row:nth-of-type(3) { grid-column: auto; }
+.zcwf_title { font: 800 1.35rem "Manrope", "Segoe UI", sans-serif; }
+.zcwf_col_lab { font-size: .82rem; font-weight: 700; color: var(--muted); margin-bottom: .25rem; }
+.crmWebToEntityForm input[type="text"], .crmWebToEntityForm textarea, .crmWebToEntityForm select { width: 100%; font: inherit; color: var(--ink); padding: .65rem .8rem; border: 1px solid #c3cde0; border-radius: 6px; background: #fff; }
+.crmWebToEntityForm input:focus, .crmWebToEntityForm textarea:focus, .crmWebToEntityForm select:focus { outline: 2px solid var(--gold); border-color: transparent; }
+.crmWebToEntityForm textarea { resize: vertical; min-height: 5.5rem; }
+.crmWebToEntityForm select[multiple] { height: 8.5rem; }
+.zcwf_button { font: inherit; font-weight: 700; padding: .75rem 1.6rem; border: 1px solid #c3cde0; background: #fff; border-radius: 6px; cursor: pointer; }
+.zcwf_button.formsubmit { background: #1a0dff; border-color: #1a0dff; color: #fff; min-width: 60%; margin-right: .6rem; }
 
-.site-footer { background: var(--navy); color: #dbe2ee; padding: 2.5rem 0 1rem; margin-top: 2rem; }
-.footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
-.footer-grid a { display: block; color: #fff; text-decoration: none; }
-.copy { font-size: .85rem; margin-top: 1.5rem; }
+.section { padding: 5rem 0; }
+.tint { background: var(--tint); }
+.section h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: .8rem; }
+.intro { color: var(--muted); max-width: 46rem; margin-bottom: 2.2rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.4rem; }
+.card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 12px; padding: 1.7rem; transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(6, 49, 107, .12); }
+.card h3 { font-size: 1.12rem; margin-bottom: .6rem; color: var(--navy); }
+.card p { color: var(--muted); }
+.card a { display: inline-block; margin-top: .9rem; font-weight: 700; text-decoration: none; }
 
-@media (max-width: 760px) {
+.cta { background: var(--navy); color: #fff; border-radius: 16px; padding: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+.cta h2 span { color: var(--gold); }
+.checks { list-style: none; }
+.checks li { position: relative; padding-left: 2rem; margin-bottom: .9rem; }
+.checks li::before { content: "\2713"; position: absolute; left: 0; top: .15rem; width: 1.25rem; height: 1.25rem; border: 1.5px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: .75rem; line-height: 1.15rem; text-align: center; }
+.cta .btn { margin-top: 1rem; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.5rem 0; }
+.tabs button { font: inherit; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.4rem; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.office { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 2rem; }
+.office p { margin-bottom: 1.5rem; }
+.office iframe { width: 100%; height: 420px; border: 0; }
+
+.site-footer { background: #022a5e; color: #d5def0; padding: 4rem 0 1.5rem; font-size: .92rem; }
+.addresses { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,.15); }
+.addresses strong { display: block; color: #fff; }
+@media (min-width: 1100px) { .addresses { grid-template-columns: repeat(4, 1fr); } .addresses > div:nth-child(5) { grid-column: 2; } }
+.footer-logo { width: 220px; filter: brightness(0) invert(1); }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; padding: 2rem 0; }
+.columns h4 { color: #fff; font-size: 1.05rem; padding-bottom: .7rem; margin-bottom: .9rem; border-bottom: 1px solid rgba(255,255,255,.15); }
+.columns ul { list-style: none; }
+.columns li { margin-bottom: .55rem; }
+.columns a { color: #d5def0; text-decoration: none; }
+.columns a:hover { color: var(--gold); }
+.copy { border-top: 1px solid rgba(255,255,255,.15); padding-top: 1.2rem; text-align: center; }
+
+@media (max-width: 960px) {
+  .hero-grid, .cta { grid-template-columns: 1fr; }
   .menu-btn { display: block; }
-  #nav { display: none; width: 100%; flex-direction: column; gap: .7rem; padding-top: .8rem; }
+  #nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 1rem; padding-bottom: 1.2rem; }
   #nav.open { display: flex; }
-  .split { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .crmWebToEntityForm { padding: 1.2rem; }
+  .crmWebToEntityForm form > .zcwf_row:nth-of-type(n) { grid-column: 1 / -1; }
+  .cta, .office { padding: 1.5rem; }
 }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="logo" href="?page=home">VJM <span>Global</span></a>
+      <a class="logo" href="?page=home"><img src="https://cdn.prod.website-files.com/67ed75b545e61a23cd3aef32/684ffe95cc5158c9282adc83_VJM%20Brand%20Logo.svg" alt="VJM Global"></a>
       <button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
       <nav id="nav">
         <a href="?page=home">Home</a>
@@ -70,6 +119,7 @@ p { margin-bottom: 1rem; }
         <a href="?page=services">Services</a>
         <a href="?page=accounting">Accounting</a>
         <a href="?page=contact">Contact</a>
+        <a class="btn" href="?page=contact">Request call back</a>
       </nav>
     </div>
   </header>
@@ -77,97 +127,315 @@ p { margin-bottom: 1rem; }
   <main>
     <div class="page" data-page="home" hidden>
       <section class="hero">
-        <div class="container split">
+        <div class="container hero-grid">
           <div>
-            <h1>Accounting and advisory support for growing businesses</h1>
-            <p>Bookkeeping, tax, compliance and company setup, handled by one team.</p>
-            <a class="btn" href="?page=services">Explore services</a>
+            <p class="eyebrow">Global advisory &middot; Tax &middot; Strategy &middot; Compliance</p>
+            <h1>One firm for your global accounting, tax and compliance</h1>
+            <p class="lead">Set up, hire, account and stay compliant across borders with a single team.</p>
+            <ul class="contact-list">
+              <li><strong>Landline:</strong> 0120-4415477-78</li>
+              <li><strong>Mobile:</strong> 9891576441, 9213397070, 9911887030</li>
+              <li><strong>Email:</strong> <a href="mailto:info@vjmglobal.com">info@vjmglobal.com</a></li>
+            </ul>
+            <div class="social">
+              <a href="https://www.facebook.com/vjmglobal" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://twitter.com/vjmglobal" target="_blank" rel="noopener">X</a>
+              <a href="https://www.youtube.com/channel/UCuJPZZvXm7YBguAhF8aD22w" target="_blank" rel="noopener">YouTube</a>
+              <a href="https://www.linkedin.com/company/vjmglobal" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
           </div>
-          <div data-form="form-lead"></div>
+          <div class="form-frame" data-form="form-lead"></div>
         </div>
       </section>
-      <section class="container section">
-        <h2>What we do</h2>
+      <section class="section tint">
+        <div class="container">
+        <h2>Our Services</h2>
+        <p class="intro">Practical support from incorporation through to annual filings.</p>
         <div class="cards">
-          <article class="card"><h3>Accounting</h3><p>Bookkeeping, payroll and monthly reporting.</p><a href="?page=accounting">Learn more &rarr;</a></article>
-          <article class="card"><h3>Tax &amp; GST</h3><p>Return filing, planning and GST compliance.</p><a href="?page=services">Learn more &rarr;</a></article>
-          <article class="card"><h3>Business setup</h3><p>Company incorporation and registrations.</p><a href="?page=services">Learn more &rarr;</a></article>
+          <article class="card"><h3>Business Setup in India</h3><p>Incorporation, branch office and the registrations that follow.</p><a href="?page=contact">Learn more &rarr;</a></article>
+          <article class="card"><h3>Accounting Outsourcing</h3><p>Bookkeeping, payroll and monthly management reporting.</p><a href="?page=accounting">Learn more &rarr;</a></article>
+          <article class="card"><h3>Direct Taxation</h3><p>Income tax planning, return filing and notices.</p><a href="?page=contact">Learn more &rarr;</a></article>
+          <article class="card"><h3>Goods and Service Tax</h3><p>GST registration, returns, refunds and advisory.</p><a href="?page=contact">Learn more &rarr;</a></article>
+          <article class="card"><h3>International Taxation</h3><p>Transfer pricing, DTAA and cross-border structuring.</p><a href="?page=contact">Learn more &rarr;</a></article>
+          <article class="card"><h3>Audit and Assurance</h3><p>Statutory and internal audit support.</p><a href="?page=contact">Learn more &rarr;</a></article>
+        </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container cta">
+          <div>
+            <h2>Ready to operate across borders <span>without the complexity?</span></h2>
+            <p>Tell us where you are, where you want to go, and what you are trying to build. We will map out the most practical path, covering entity, employment, accounting and tax, in one conversation.</p>
+          </div>
+          <div>
+            <ul class="checks">
+              <li>Entity setup in 100+ countries: any structure, any jurisdiction.</li>
+              <li>Employment and payroll managed locally and compliantly, from day one.</li>
+              <li>Accounting, tax and compliance handled by one qualified firm.</li>
+            </ul>
+            <a class="btn" href="?page=contact">Book an appointment</a>
+          </div>
         </div>
       </section>
     </div>
 
     <div class="page" data-page="about" hidden>
-      <section class="page-title"><div class="container"><h1>About VJM Global</h1></div></section>
-      <section class="container section split">
-        <div>
-          <p>VJM Global helps businesses keep their books accurate, meet tax and regulatory deadlines, and set up in new markets.</p>
-          <div class="stack">
-            <article class="card"><h3>Clear communication</h3><p>One point of contact and plain-language advice.</p></article>
-            <article class="card"><h3>Timely delivery</h3><p>Work planned around your filing and reporting dates.</p></article>
-            <article class="card"><h3>Confidentiality</h3><p>Your financial data is handled with care.</p></article>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Who we are</p>
+            <h1>About VJM Global</h1>
+            <p class="lead">We help businesses keep their books accurate, meet tax and regulatory deadlines, and set up in new markets.</p>
+            <ul class="contact-list">
+              <li><strong>Landline:</strong> 0120-4415477-78</li>
+              <li><strong>Mobile:</strong> 9891576441, 9213397070, 9911887030</li>
+              <li><strong>Email:</strong> <a href="mailto:info@vjmglobal.com">info@vjmglobal.com</a></li>
+            </ul>
+            <div class="social">
+              <a href="https://www.facebook.com/vjmglobal" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://twitter.com/vjmglobal" target="_blank" rel="noopener">X</a>
+              <a href="https://www.youtube.com/channel/UCuJPZZvXm7YBguAhF8aD22w" target="_blank" rel="noopener">YouTube</a>
+              <a href="https://www.linkedin.com/company/vjmglobal" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+          <div class="form-frame" data-form="form-lead"></div>
+        </div>
+      </section>
+      <section class="section tint">
+        <div class="container">
+        <h2>How we work</h2>
+        <p class="intro">What you can expect when you work with us.</p>
+        <div class="cards">
+          <article class="card"><h3>Clear communication</h3><p>One point of contact and plain-language advice.</p></article>
+          <article class="card"><h3>Timely delivery</h3><p>Work planned around your filing and reporting dates.</p></article>
+          <article class="card"><h3>Confidentiality</h3><p>Your financial data is handled with care.</p></article>
+        </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container cta">
+          <div>
+            <h2>Ready to operate across borders <span>without the complexity?</span></h2>
+            <p>Tell us where you are, where you want to go, and what you are trying to build. We will map out the most practical path, covering entity, employment, accounting and tax, in one conversation.</p>
+          </div>
+          <div>
+            <ul class="checks">
+              <li>Entity setup in 100+ countries: any structure, any jurisdiction.</li>
+              <li>Employment and payroll managed locally and compliantly, from day one.</li>
+              <li>Accounting, tax and compliance handled by one qualified firm.</li>
+            </ul>
+            <a class="btn" href="?page=contact">Book an appointment</a>
           </div>
         </div>
-        <div data-form="form-lead"></div>
       </section>
     </div>
 
     <div class="page" data-page="services" hidden>
-      <section class="page-title"><div class="container"><h1>Our services</h1></div></section>
-      <section class="container section split">
-        <div class="stack">
-          <article class="card"><h3>Accounting &amp; bookkeeping</h3><p>Ledgers, reconciliations and financial statements.</p><a href="?page=accounting">Details &rarr;</a></article>
-          <article class="card"><h3>Tax &amp; GST</h3><p>Income tax and GST returns, notices and planning.</p></article>
-          <article class="card"><h3>Audit &amp; assurance</h3><p>Internal reviews and audit support.</p></article>
-          <article class="card"><h3>Company setup</h3><p>Incorporation, registrations and ongoing compliance.</p></article>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Solutions</p>
+            <h1>Our Services</h1>
+            <p class="lead">Tell us which services you need and we will map out the next steps.</p>
+            <ul class="contact-list">
+              <li><strong>Landline:</strong> 0120-4415477-78</li>
+              <li><strong>Mobile:</strong> 9891576441, 9213397070, 9911887030</li>
+              <li><strong>Email:</strong> <a href="mailto:info@vjmglobal.com">info@vjmglobal.com</a></li>
+            </ul>
+            <div class="social">
+              <a href="https://www.facebook.com/vjmglobal" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://twitter.com/vjmglobal" target="_blank" rel="noopener">X</a>
+              <a href="https://www.youtube.com/channel/UCuJPZZvXm7YBguAhF8aD22w" target="_blank" rel="noopener">YouTube</a>
+              <a href="https://www.linkedin.com/company/vjmglobal" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+          <div class="form-frame" data-form="form-service"></div>
         </div>
-        <div data-form="form-service"></div>
+      </section>
+      <section class="section tint">
+        <div class="container">
+        <h2>What we offer</h2>
+        <p class="intro">Choose a single service or let one team handle the full set.</p>
+        <div class="cards">
+          <article class="card"><h3>Business Setup in India</h3><p>Incorporation, branch office and the registrations that follow.</p><a href="?page=contact">Learn more &rarr;</a></article>
+          <article class="card"><h3>Accounting Outsourcing</h3><p>Bookkeeping, payroll and monthly management reporting.</p><a href="?page=accounting">Learn more &rarr;</a></article>
+          <article class="card"><h3>Direct Taxation</h3><p>Income tax planning, return filing and notices.</p><a href="?page=contact">Learn more &rarr;</a></article>
+          <article class="card"><h3>Goods and Service Tax</h3><p>GST registration, returns, refunds and advisory.</p><a href="?page=contact">Learn more &rarr;</a></article>
+          <article class="card"><h3>International Taxation</h3><p>Transfer pricing, DTAA and cross-border structuring.</p><a href="?page=contact">Learn more &rarr;</a></article>
+          <article class="card"><h3>Audit and Assurance</h3><p>Statutory and internal audit support.</p><a href="?page=contact">Learn more &rarr;</a></article>
+        </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container cta">
+          <div>
+            <h2>Ready to operate across borders <span>without the complexity?</span></h2>
+            <p>Tell us where you are, where you want to go, and what you are trying to build. We will map out the most practical path, covering entity, employment, accounting and tax, in one conversation.</p>
+          </div>
+          <div>
+            <ul class="checks">
+              <li>Entity setup in 100+ countries: any structure, any jurisdiction.</li>
+              <li>Employment and payroll managed locally and compliantly, from day one.</li>
+              <li>Accounting, tax and compliance handled by one qualified firm.</li>
+            </ul>
+            <a class="btn" href="?page=contact">Book an appointment</a>
+          </div>
+        </div>
       </section>
     </div>
 
     <div class="page" data-page="accounting" hidden>
-      <section class="page-title"><div class="container"><h1>Accounting services</h1></div></section>
-      <section class="container section split">
-        <div>
-          <p>Outsource your accounting and get reliable numbers every month.</p>
-          <ul class="checks">
-            <li>Day-to-day bookkeeping</li>
-            <li>Bank and vendor reconciliations</li>
-            <li>Accounts payable and receivable</li>
-            <li>Payroll processing</li>
-            <li>Monthly management reports</li>
-            <li>Year-end closing</li>
-          </ul>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Accounting outsourcing</p>
+            <h1>Accounting Services</h1>
+            <p class="lead">Outsource your accounting and get reliable numbers every month.</p>
+            <ul class="contact-list">
+              <li><strong>Landline:</strong> 0120-4415477-78</li>
+              <li><strong>Mobile:</strong> 9891576441, 9213397070, 9911887030</li>
+              <li><strong>Email:</strong> <a href="mailto:info@vjmglobal.com">info@vjmglobal.com</a></li>
+            </ul>
+            <div class="social">
+              <a href="https://www.facebook.com/vjmglobal" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://twitter.com/vjmglobal" target="_blank" rel="noopener">X</a>
+              <a href="https://www.youtube.com/channel/UCuJPZZvXm7YBguAhF8aD22w" target="_blank" rel="noopener">YouTube</a>
+              <a href="https://www.linkedin.com/company/vjmglobal" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+          <div class="form-frame" data-form="form-service"></div>
         </div>
-        <div data-form="form-service"></div>
+      </section>
+      <section class="section tint">
+        <div class="container">
+        <h2>What is included</h2>
+        <p class="intro">A complete back office for your finance function.</p>
+        <div class="cards">
+          <article class="card"><h3>Bookkeeping</h3><p>Day-to-day entries and clean ledgers.</p></article>
+          <article class="card"><h3>Reconciliations</h3><p>Bank, vendor and customer accounts matched regularly.</p></article>
+          <article class="card"><h3>Payables and receivables</h3><p>Invoices, payments and collections tracked.</p></article>
+          <article class="card"><h3>Payroll processing</h3><p>Salary runs and related statutory deductions.</p></article>
+          <article class="card"><h3>Management reports</h3><p>Monthly reporting for better decisions.</p></article>
+          <article class="card"><h3>Year-end closing</h3><p>Financial statements ready for audit.</p></article>
+        </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container cta">
+          <div>
+            <h2>Ready to operate across borders <span>without the complexity?</span></h2>
+            <p>Tell us where you are, where you want to go, and what you are trying to build. We will map out the most practical path, covering entity, employment, accounting and tax, in one conversation.</p>
+          </div>
+          <div>
+            <ul class="checks">
+              <li>Entity setup in 100+ countries: any structure, any jurisdiction.</li>
+              <li>Employment and payroll managed locally and compliantly, from day one.</li>
+              <li>Accounting, tax and compliance handled by one qualified firm.</li>
+            </ul>
+            <a class="btn" href="?page=contact">Book an appointment</a>
+          </div>
+        </div>
       </section>
     </div>
 
     <div class="page" data-page="contact" hidden>
-      <section class="page-title"><div class="container"><h1>Contact us</h1></div></section>
-      <section class="container section split">
-        <div>
-          <h2>Tell us what you need</h2>
-          <p>Fill in the form and our team will get back to you.</p>
-          <!-- Add your real email, phone number and office address here -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Book an appointment with us</p>
+            <h1>Contact Us</h1>
+            <p class="lead">Always ready to help you out regarding all your queries.</p>
+            <ul class="contact-list">
+              <li><strong>Landline:</strong> 0120-4415477-78</li>
+              <li><strong>Mobile:</strong> 9891576441, 9213397070, 9911887030</li>
+              <li><strong>Email:</strong> <a href="mailto:info@vjmglobal.com">info@vjmglobal.com</a></li>
+            </ul>
+            <div class="social">
+              <a href="https://www.facebook.com/vjmglobal" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://twitter.com/vjmglobal" target="_blank" rel="noopener">X</a>
+              <a href="https://www.youtube.com/channel/UCuJPZZvXm7YBguAhF8aD22w" target="_blank" rel="noopener">YouTube</a>
+              <a href="https://www.linkedin.com/company/vjmglobal" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+          <div class="form-frame" data-form="form-service"></div>
         </div>
-        <div data-form="form-service"></div>
+      </section>
+      <section class="section tint">
+        <div class="container">
+          <h2>Our Location</h2>
+          <div class="tabs">
+            <button type="button" aria-pressed="true" data-address="601, 6th floor, GM IT Park, Plot No. 32-33, Sector 142, Noida, Uttar Pradesh 201304" data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.2554249716454!2d77.40772987898026!3d28.501961927457103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce858262824f3%3A0xc24e5f4e77afca5e!2sGM%20IT%20Park%2C%20Sector%20142%2C%20Noida%2C%20Uttar%20Pradesh%20201304!5e0!3m2!1sen!2sin!4v1771845769407!5m2!1sen!2sin">Noida</button>
+            <button type="button" aria-pressed="false" data-address="44, Backary Portion, 2nd floor, Regal Building, New Delhi-110001" data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3141.740834048618!2d77.2139143749172!3d28.630677284166048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd49de83fee5%3A0x5d8b41bc741e98d!2sInnov8%20Coworking%20Space%20in%20Delhi%20-%20Connaught%20Place1!5e1!3m2!1sen!2sin!4v1764746310022!5m2!1sen!2sin">Delhi</button>
+            <button type="button" aria-pressed="false" data-address="51, 5th Floor, Tower A, Mantri Bellandur Outer Ring Road, Devarabisanahalli, Bellandur, Bengaluru, Karnataka-560103" data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.619798605275!2d77.68108937507573!3d12.932140487379568!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae13368deffa8d%3A0xdafe9440fc5ca6e0!2sInnov8%20Coworking%20Space%20Mantri%20Bellandur%20Outer%20Ring%20Road!5e0!3m2!1sen!2sin!4v1748857993700!5m2!1sen!2sin">Bangalore</button>
+            <button type="button" aria-pressed="false" data-address="1171, 7th Floor, Innov8, Solitaire Corporate Park, Andheri (E), Mumbai, Maharashtra-400093" data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.8932634838266!2d72.8585200112296!3d19.112337882025024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c97dbe16800d%3A0x216c8f5250867f51!2sInnov8%20%7C%20Coworking%20Space%20in%20Solitaire%20Corporate%20Park%2C%20Andheri%20East%2C%20Mumbai!5e0!3m2!1sen!2sin!4v1748858174996!5m2!1sen!2sin">Mumbai</button>
+            <button type="button" aria-pressed="false" data-address="143, 2nd Floor, East Wing, RMZ Millenia Business Park, Campus 1A, Dr. M.G.R. Road, Perungudi, Sholinganallur, Chennai-600096" data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9696547118465!2d80.24259900000001!3d12.973792699999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d002db0f16d%3A0x7558fedead711696!2sInnov8%20Coworking%20Space%20Millenia!5e0!3m2!1sen!2sin!4v1748858256690!5m2!1sen!2sin">Chennai</button>
+            <button type="button" aria-pressed="false" data-address="405, 4th Floor, WorkFlo Hitex, Bizness Square, Jubilee Enclave, Madhapur, Hyderabad, Telangana-500081" data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.0623799253717!2d78.37351337402694!3d17.456728183442287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9352db295c2b%3A0xf9af01f8f80f90c6!2sWorkFlo%20by%20OYO%2C%20Hitex!5e0!3m2!1sen!2sin!4v1752669652885!5m2!1sen!2sin">Hyderabad</button>
+            <button type="button" aria-pressed="false" data-address="447 Broadway, 2nd Floor, #2964 New York, NY 10013, USA" data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.882195793216!2d-74.00636021707503!3d40.72060976334165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c2598a32c0eea7%3A0x5a5ef7f46658874!2s447%20Broadway%202nd%20Floor%2C%20%232964%2C%20New%20York%2C%20NY%2010013%2C%20USA!5e0!3m2!1sen!2sin!4v1771848596269!5m2!1sen!2sin">USA</button>
+            <button type="button" aria-pressed="false" data-address="32 Mymensingh Lane (4th Floor) Flat-5A, Bangla Motor, Dhaka 1000, Bangladesh" data-map="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d3652.0508174773445!2d90.39162247475069!3d23.74556718896294!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1s32%20Mymensingh%20Lane%20(4th%20Floor)%20Flat-5A%2C%20Bangla%20Motor!5e0!3m2!1sen!2sin!4v1771847956535!5m2!1sen!2sin">Bangladesh</button>
+            <button type="button" aria-pressed="false" data-address="515, AB Center Building, Sheikh Zayed Road, Dubai, UAE" data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3612.792837832397!2d55.18115717605235!3d25.10887303527122!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6b9fa59d228f%3A0x74e19804f606bf8!2sAB%20Center%20Sheikh%20Zayed%20Road!5e0!3m2!1sen!2sin!4v1782982165150!5m2!1sen!2sin">UAE</button>
+          </div>
+          <div class="office">
+            <p id="office-address">601, 6th floor, GM IT Park, Plot No. 32-33, Sector 142, Noida, Uttar Pradesh 201304</p>
+            <iframe id="office-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.2554249716454!2d77.40772987898026!3d28.501961927457103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce858262824f3%3A0xc24e5f4e77afca5e!2sGM%20IT%20Park%2C%20Sector%20142%2C%20Noida%2C%20Uttar%20Pradesh%20201304!5e0!3m2!1sen!2sin!4v1771845769407!5m2!1sen!2sin" title="Office location map" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container cta">
+          <div>
+            <h2>Ready to operate across borders <span>without the complexity?</span></h2>
+            <p>Tell us where you are, where you want to go, and what you are trying to build. We will map out the most practical path, covering entity, employment, accounting and tax, in one conversation.</p>
+          </div>
+          <div>
+            <ul class="checks">
+              <li>Entity setup in 100+ countries: any structure, any jurisdiction.</li>
+              <li>Employment and payroll managed locally and compliantly, from day one.</li>
+              <li>Accounting, tax and compliance handled by one qualified firm.</li>
+            </ul>
+            <a class="btn" href="?page=contact">Book an appointment</a>
+          </div>
+        </div>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <strong>VJM Global</strong>
-        <p>Accounting, tax and business advisory services.</p>
+    <div class="container">
+      <div class="addresses">
+        <div><img class="footer-logo" src="https://cdn.prod.website-files.com/67ed75b545e61a23cd3aef32/684ffe95cc5158c9282adc83_VJM%20Brand%20Logo.svg" alt="VJM Global"></div>
+        <div><strong>India</strong>601, 6th Floor, GMIT Park, Sector 142, Noida Exp Way, Noida 201305</div>
+        <div><strong>United States</strong>447 Broadway, 2nd Floor, #2964 New York, NY 10013</div>
+        <div><strong>Bangladesh</strong>32 Mymensingh Lane (4th Floor) Flat-5A, Bangla Motor, Dhaka 1000</div>
+        <div><strong>United Arab Emirates</strong>515, AB Center Building, Sheikh Zayed Road, Dubai</div>
       </div>
-      <div>
-        <a href="?page=services">Services</a>
-        <a href="?page=accounting">Accounting</a>
-        <a href="?page=contact">Contact</a>
+      <div class="columns">
+        <div>
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="?page=services">Business set up India</a></li>
+            <li><a href="?page=services">Direct Taxation</a></li>
+            <li><a href="?page=services">Goods and Service Tax</a></li>
+            <li><a href="?page=services">International Taxation</a></li>
+            <li><a href="?page=services">Audit and Assurance</a></li>
+            <li><a href="?page=accounting">Accounting</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="?page=home">Home</a></li>
+            <li><a href="?page=about">About us</a></li>
+            <li><a href="?page=services">Services</a></li>
+            <li><a href="?page=contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Working Time</h4>
+          <p>Mon &ndash; Fri: 09:00am &ndash; 06:00pm<br>Closed on weekends</p>
+        </div>
       </div>
+      <p class="copy">&copy; <span data-year></span> VJM Global. All rights reserved.</p>
     </div>
-    <p class="container copy">&copy; <span data-year></span> VJM Global. All rights reserved.</p>
   </footer>
 
   <!-- ===== Zoho form 1: Lead Capture Form (Home, About) ===== -->
@@ -385,6 +653,15 @@ p { margin-bottom: 1rem; }
   analytics.src = document.getElementById(slot.dataset.form).dataset.analytics;
   form.appendChild(analytics);
 })();
+  </script>
+  <script>
+document.querySelectorAll(".tabs button").forEach(function (tab) {
+  tab.addEventListener("click", function () {
+    document.querySelectorAll(".tabs button").forEach(function (t) { t.setAttribute("aria-pressed", String(t === tab)); });
+    document.getElementById("office-address").textContent = tab.dataset.address;
+    document.getElementById("office-map").src = tab.dataset.map;
+  });
+});
   </script>
 </body>
 </html>
