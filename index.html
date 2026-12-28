@@ -27,21 +27,24 @@ p { margin-bottom: 1rem; }
 .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
 .page-title { background: var(--navy); color: #fff; padding: 2.5rem 0; }
 .section { padding: 3rem 0; }
-.center { text-align: center; }
 .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: start; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin: 1rem 0 2rem; }
 .stack { display: grid; gap: 1rem; }
 .card { background: var(--light); border-radius: 8px; padding: 1.4rem; }
 .checks { list-style: none; }
 .checks li::before { content: "\2713"; color: var(--accent); margin-right: .6rem; }
-
 .btn { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 5px; padding: .75rem 1.4rem; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
-.btn:hover { filter: brightness(1.08); }
 
-.lead-form { background: #fff; color: var(--text); border-radius: 10px; padding: 1.6rem; box-shadow: 0 8px 28px rgba(11, 37, 69, .18); display: grid; gap: .8rem; }
-.lead-form label { display: grid; gap: .25rem; font-size: .9rem; font-weight: 600; }
-.lead-form input, .lead-form textarea { width: 100%; font: inherit; font-weight: 400; padding: .6rem; border: 1px solid #c5ccd8; border-radius: 5px; }
-.form-status { margin: 0; font-size: .9rem; overflow-wrap: anywhere; }
+/* Zoho form styling */
+.crmWebToEntityForm { background: #fff; color: var(--text); border-radius: 10px; padding: 1.6rem; box-shadow: 0 8px 28px rgba(11, 37, 69, .18); text-align: left; }
+.zcwf_title { font-size: 1.3rem; font-weight: 700; }
+.zcwf_row { margin-top: .8rem; }
+.zcwf_col_lab { font-size: .9rem; font-weight: 600; }
+.crmWebToEntityForm input[type="text"], .crmWebToEntityForm textarea, .crmWebToEntityForm select { width: 100%; font: inherit; padding: .55rem; border: 1px solid #c5ccd8; border-radius: 5px; }
+.crmWebToEntityForm textarea { resize: vertical; min-height: 5rem; }
+.crmWebToEntityForm select[multiple] { min-height: 9rem; }
+.zcwf_button { font: inherit; font-weight: 600; padding: .6rem 1.3rem; border: 1px solid #c5ccd8; border-radius: 5px; cursor: pointer; }
+.zcwf_button.formsubmit { background: var(--accent); border-color: var(--accent); color: #fff; margin-right: .5rem; }
 
 .site-footer { background: var(--navy); color: #dbe2ee; padding: 2.5rem 0 1rem; margin-top: 2rem; }
 .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
@@ -73,89 +76,82 @@ p { margin-bottom: 1rem; }
 
   <main>
     <div class="page" data-page="home" hidden>
-    <section class="hero">
-      <div class="container split">
-        <div>
-          <h1>Accounting and advisory support for growing businesses</h1>
-          <p>Bookkeeping, tax, compliance and company setup, handled by one team.</p>
-          <a class="btn" href="?page=services">Explore services</a>
+      <section class="hero">
+        <div class="container split">
+          <div>
+            <h1>Accounting and advisory support for growing businesses</h1>
+            <p>Bookkeeping, tax, compliance and company setup, handled by one team.</p>
+            <a class="btn" href="?page=services">Explore services</a>
+          </div>
+          <div data-form="form-lead"></div>
         </div>
-        <div data-lead-form="Home Page" data-heading="Request a callback"></div>
-      </div>
-    </section>
-
-    <section class="container section">
-      <h2>What we do</h2>
-      <div class="cards">
-        <article class="card"><h3>Accounting</h3><p>Bookkeeping, payroll and monthly reporting.</p><a href="?page=accounting">Learn more &rarr;</a></article>
-        <article class="card"><h3>Tax &amp; GST</h3><p>Return filing, planning and GST compliance.</p><a href="?page=services">Learn more &rarr;</a></article>
-        <article class="card"><h3>Business setup</h3><p>Company incorporation and registrations.</p><a href="?page=services">Learn more &rarr;</a></article>
-      </div>
-    </section>
+      </section>
+      <section class="container section">
+        <h2>What we do</h2>
+        <div class="cards">
+          <article class="card"><h3>Accounting</h3><p>Bookkeeping, payroll and monthly reporting.</p><a href="?page=accounting">Learn more &rarr;</a></article>
+          <article class="card"><h3>Tax &amp; GST</h3><p>Return filing, planning and GST compliance.</p><a href="?page=services">Learn more &rarr;</a></article>
+          <article class="card"><h3>Business setup</h3><p>Company incorporation and registrations.</p><a href="?page=services">Learn more &rarr;</a></article>
+        </div>
+      </section>
     </div>
 
     <div class="page" data-page="about" hidden>
-    <section class="page-title"><div class="container"><h1>About VJM Global</h1></div></section>
-    <section class="container section">
-      <p>VJM Global helps businesses keep their books accurate, meet tax and regulatory deadlines, and set up in new markets.</p>
-      <div class="cards">
-        <article class="card"><h3>Clear communication</h3><p>One point of contact and plain-language advice.</p></article>
-        <article class="card"><h3>Timely delivery</h3><p>Work planned around your filing and reporting dates.</p></article>
-        <article class="card"><h3>Confidentiality</h3><p>Your financial data is handled with care.</p></article>
-      </div>
-      <p><a class="btn" href="?page=contact">Talk to us</a></p>
-    </section>
+      <section class="page-title"><div class="container"><h1>About VJM Global</h1></div></section>
+      <section class="container section split">
+        <div>
+          <p>VJM Global helps businesses keep their books accurate, meet tax and regulatory deadlines, and set up in new markets.</p>
+          <div class="stack">
+            <article class="card"><h3>Clear communication</h3><p>One point of contact and plain-language advice.</p></article>
+            <article class="card"><h3>Timely delivery</h3><p>Work planned around your filing and reporting dates.</p></article>
+            <article class="card"><h3>Confidentiality</h3><p>Your financial data is handled with care.</p></article>
+          </div>
+        </div>
+        <div data-form="form-lead"></div>
+      </section>
     </div>
 
     <div class="page" data-page="services" hidden>
-    <section class="page-title"><div class="container"><h1>Our services</h1></div></section>
-    <section class="container section split">
-      <div class="stack">
-        <article class="card"><h3>Accounting &amp; bookkeeping</h3><p>Ledgers, reconciliations and financial statements.</p><a href="?page=accounting">Details &rarr;</a></article>
-        <article class="card"><h3>Tax &amp; GST</h3><p>Income tax and GST returns, notices and planning.</p></article>
-        <article class="card"><h3>Audit &amp; assurance</h3><p>Internal reviews and audit support.</p></article>
-        <article class="card"><h3>Company setup</h3><p>Incorporation, registrations and ongoing compliance.</p></article>
-      </div>
-      <div data-lead-form="Services Page" data-heading="Ask about a service"></div>
-    </section>
+      <section class="page-title"><div class="container"><h1>Our services</h1></div></section>
+      <section class="container section split">
+        <div class="stack">
+          <article class="card"><h3>Accounting &amp; bookkeeping</h3><p>Ledgers, reconciliations and financial statements.</p><a href="?page=accounting">Details &rarr;</a></article>
+          <article class="card"><h3>Tax &amp; GST</h3><p>Income tax and GST returns, notices and planning.</p></article>
+          <article class="card"><h3>Audit &amp; assurance</h3><p>Internal reviews and audit support.</p></article>
+          <article class="card"><h3>Company setup</h3><p>Incorporation, registrations and ongoing compliance.</p></article>
+        </div>
+        <div data-form="form-service"></div>
+      </section>
     </div>
 
     <div class="page" data-page="accounting" hidden>
-    <section class="page-title"><div class="container"><h1>Accounting services</h1></div></section>
-    <section class="container section split">
-      <div>
-        <p>Outsource your accounting and get reliable numbers every month.</p>
-        <ul class="checks">
-          <li>Day-to-day bookkeeping</li>
-          <li>Bank and vendor reconciliations</li>
-          <li>Accounts payable and receivable</li>
-          <li>Payroll processing</li>
-          <li>Monthly management reports</li>
-          <li>Year-end closing</li>
-        </ul>
-      </div>
-      <div data-lead-form="Accounting Page" data-heading="Get an accounting quote"></div>
-    </section>
+      <section class="page-title"><div class="container"><h1>Accounting services</h1></div></section>
+      <section class="container section split">
+        <div>
+          <p>Outsource your accounting and get reliable numbers every month.</p>
+          <ul class="checks">
+            <li>Day-to-day bookkeeping</li>
+            <li>Bank and vendor reconciliations</li>
+            <li>Accounts payable and receivable</li>
+            <li>Payroll processing</li>
+            <li>Monthly management reports</li>
+            <li>Year-end closing</li>
+          </ul>
+        </div>
+        <div data-form="form-service"></div>
+      </section>
     </div>
 
     <div class="page" data-page="contact" hidden>
-    <section class="page-title"><div class="container"><h1>Contact us</h1></div></section>
-    <section class="container section split">
-      <div>
-        <h2>Tell us what you need</h2>
-        <p>Fill in the form and our team will get back to you.</p>
-        <!-- Add your real email, phone number and office address here -->
-      </div>
-      <div data-lead-form="Contact Page" data-heading="Send us a message"></div>
-    </section>
-    </div>
-
-    <div class="page" data-page="thank-you" hidden>
-    <section class="container section center">
-      <h1>Thank you!</h1>
-      <p>Your details have been submitted. We will contact you soon.</p>
-      <a class="btn" href="?page=home">Back to home</a>
-    </section>
+      <section class="page-title"><div class="container"><h1>Contact us</h1></div></section>
+      <section class="container section split">
+        <div>
+          <h2>Tell us what you need</h2>
+          <p>Fill in the form and our team will get back to you.</p>
+          <!-- Add your real email, phone number and office address here -->
+        </div>
+        <div data-form="form-service"></div>
+      </section>
     </div>
   </main>
 
@@ -174,140 +170,221 @@ p { margin-bottom: 1rem; }
     <p class="container copy">&copy; <span data-year></span> VJM Global. All rights reserved.</p>
   </footer>
 
-  <!-- 1. Zoho CRM settings: edit these -->
-  <script>
-/*
- * Zoho CRM settings. This is the only file you need to edit.
- *
- * In Zoho CRM: Setup > Developer Hub (or Channels) > Webforms > your Leads form
- * > Embed options > "HTML source code". Copy each value from that code.
- */
-window.ZOHO_CONFIG = {
-  // OPTION A (iframe embed): paste the src="..." of Zoho's iframe code here.
-  // If this is filled in, the settings below are not used.
-  iframeSrc: "",
+  <!-- ===== Zoho form 1: Lead Capture Form (Home, About) ===== -->
+  <template id="form-lead" data-analytics="https://crm.zohopublic.in/crm/WebFormAnalyticsServeServlet?rid=764046b0771ad276b0343d7d7d23d534b18e2e900ebfdf5ab4209c6997e13c6fc8564f47f3264f6608eb9a02b6b9a99bgid6f0e628a7ef815b5d985e4e45ca2bf119e35837d071ffb862b30fbffd84e3de8gid1e3893a397ebcb80704323279ff5488c000708fb9858d51a6edea0c27310259cgid2841c46e4f89ffe7b9f5b1248f6a018398d9ba0c218dc3a6a871b30b9b14dbe6&amp;tw=357362a45c4fab71a220a82c74df14d91b3698c0195e33a3d2845bebc479b709&amp;version=v2">
+    <div id="crmWebToEntityForm" class="zcwf_lblLeft crmWebToEntityForm">
+      <form id="webform1517891000001201002" action="https://crm.zoho.in/crm/WebToLeadForm" name="WebToLeads1517891000001201002" method="POST" data-wf-submit="checkMandatory1517891000001201002" accept-charset="UTF-8">
+        <!-- Do not remove this code. -->
+        <input type="text" style="display:none;" name="xnQsjsdp" value="e12f29c83256bd7ea06016e60313bf2a7b55a8f26a24aaa3400cfb8fbd65bc19">
+        <input type="hidden" name="zc_gad" id="zc_gad" value="">
+        <input type="text" style="display:none;" name="xmIwtLD" value="f0aaea86816345c05a9868f05701fbd5c8e84a05d806f4f00f0f73a79fa8edf234f62207295a1e5b1f44ae4d8cf01966">
+        <input type="text" style="display:none;" name="actionType" value="TGVhZHM=">
+        <input type="text" style="display:none;" name="returnURL" value="null">
 
-  // OPTION B (HTML form): fill in the values below.
-  // <form action="...">  Sandbox shown. Live is usually https://crm.zoho.in/crm/WebToLeadForm
-  action: "https://crmsandbox.zoho.in/crm/WebToLeadForm",
+        <div class="zcwf_title">Lead Capture Form</div>
+        <div class="zcwf_row">
+          <div class="zcwf_col_lab"><label for="First_Name">First Name</label></div>
+          <div class="zcwf_col_fld"><input type="text" id="First_Name" name="First Name" maxlength="40"></div>
+        </div>
+        <div class="zcwf_row">
+          <div class="zcwf_col_lab"><label for="Last_Name">Last Name <span style="color:red;">*</span></label></div>
+          <div class="zcwf_col_fld"><input type="text" id="Last_Name" aria-required="true" name="Last Name" maxlength="80"></div>
+        </div>
+        <div class="zcwf_row">
+          <div class="zcwf_col_lab"><label for="Phone">Phone</label></div>
+          <div class="zcwf_col_fld"><input type="text" id="Phone" name="Phone" maxlength="30"></div>
+        </div>
+        <div class="zcwf_row">
+          <div class="zcwf_col_lab"><label for="Description">Description</label></div>
+          <div class="zcwf_col_fld"><textarea id="Description" name="Description"></textarea></div>
+        </div>
+        <input type="text" style="display:none;" name="aG9uZXlwb3Q" value="">
+        <div class="zcwf_row">
+          <input type="submit" id="formsubmit" class="formsubmit zcwf_button" value="Submit">
+          <input type="reset" class="zcwf_button" name="reset" value="Reset">
+        </div>
+        <span id="wfConfig1517891000001201002" class="wfaWebformConfigAnchor" data-wf-config='{&#34;formId&#34;:&#34;1517891000001201002&#34;,&#34;actiononsubmit&#34;:2,&#34;msgs&#34;:{&#34;cannotEmpty&#34;:&#34;cannot be empty.&#34;,&#34;fileUpload&#34;:&#34;Please select a file to upload.&#34;,&#34;cannotNone&#34;:&#34;cannot be none.&#34;},&#34;mndFields&#34;:[{&#34;name&#34;:&#34;Last Name&#34;,&#34;label&#34;:&#34;Last Name&#34;}],&#34;isReCaptchaEnabled&#34;:false,&#34;isNumberFieldUsed&#34;:false,&#34;isCheckboxPresent&#34;:false,&#34;isPrivacyTool&#34;:false,&#34;isInvFieldUsed&#34;:false,&#34;isDateFieldUsed&#34;:false,&#34;type&#34;:0,&#34;bindCaptchaFocusListener&#34;:false,&#34;isCookieConsentFlowEnabled&#34;:true,&#34;isCaptcha&#34;:false,&#34;isfileUp&#34;:false,&#34;isWebformsActionEnabled&#34;:true,&#34;htmlFormName&#34;:&#34;WebToLeads1517891000001201002&#34;,&#34;picklistPresent&#34;:false,&#34;isZLiveDeskTracking&#34;:false}' data-ajax-replace-pending="true"></span>
+      </form>
+    </div>
+  </template>
 
-  // value="..." of the hidden inputs with these names
-  xnQsjsdp: "PASTE_VALUE",
-  xmIwtLD: "PASTE_VALUE",
-  actionType: "PASTE_VALUE",
+  <!-- ===== Zoho form 2: Lead Form 2 (Services, Accounting, Contact) ===== -->
+  <template id="form-service" data-analytics="https://crm.zohopublic.in/crm/WebFormAnalyticsServeServlet?rid=9521caf36b72509c584a6180c1e053e3d1208fab98038affebe0c6025cb0ab9d2f18c7cc2436c581e8e6d176373470f9gid107743ef1aa286c41327ebd6a2b6217b8047fd64a296786af459b574b5ccc18bgid2312c5884aa10b529f3e074482a7857a37684ef5dfb52ff3d69efa5e86acf6cfgiddd6a23c64055c16aea47c7b6595dda508edeef108b1a77746dfddabb409094c9&amp;tw=90168f2dd5d9f1b58b6e1a5da374ef9ebef7d76166fae7459e909b69cf8e5a5d&amp;version=v2">
+    <div id="crmWebToEntityForm" class="zcwf_lblLeft crmWebToEntityForm">
+      <form id="webform1517891000001201010" action="https://crm.zoho.in/crm/WebToLeadForm" name="WebToLeads1517891000001201010" method="POST" data-wf-submit="checkMandatory1517891000001201010" accept-charset="UTF-8">
+        <!-- Do not remove this code. -->
+        <input type="text" style="display:none;" name="xnQsjsdp" value="52f63fb1d5995a9c61deeb48c719350c5cfd27a33db15750a85246fea651bf19">
+        <input type="hidden" name="zc_gad" id="zc_gad" value="">
+        <input type="text" style="display:none;" name="xmIwtLD" value="11e7e4ab57495ac8b75379927ddc1cacddd167fc119f627e23ec33679cc08ebd36f00bacceaaf514da9547b216472143">
+        <input type="text" style="display:none;" name="actionType" value="TGVhZHM=">
+        <input type="text" style="display:none;" name="returnURL" value="null">
 
-  // name="..." of your custom "Page URL" field, for example "LEADCF1"
-  pageUrlField: "PASTE_FIELD_NAME"
-};
-  </script>
+        <div class="zcwf_title">Enquire About Our Services</div>
+        <div class="zcwf_row">
+          <div class="zcwf_col_lab"><label for="First_Name">First Name</label></div>
+          <div class="zcwf_col_fld"><input type="text" id="First_Name" name="First Name" maxlength="40"></div>
+        </div>
+        <div class="zcwf_row">
+          <div class="zcwf_col_lab"><label for="Last_Name">Last Name <span style="color:red;">*</span></label></div>
+          <div class="zcwf_col_fld"><input type="text" id="Last_Name" aria-required="true" name="Last Name" maxlength="80"></div>
+        </div>
+        <div class="zcwf_row">
+          <div class="zcwf_col_lab"><label for="Company">Company</label></div>
+          <div class="zcwf_col_fld"><input type="text" id="Company" name="Company" maxlength="200"></div>
+        </div>
+        <div class="zcwf_row">
+          <div class="zcwf_col_lab"><label for="Email">Email</label></div>
+          <div class="zcwf_col_fld"><input type="text" ftype="email" autocomplete="off" id="Email" name="Email" crmlabel="" maxlength="100"></div>
+        </div>
+        <div class="zcwf_row">
+          <div class="zcwf_col_lab"><label for="Website">Website</label></div>
+          <div class="zcwf_col_fld"><input type="text" id="Website" name="Website" maxlength="255"></div>
+        </div>
+        <div class="zcwf_row">
+          <div class="zcwf_col_lab"><label for="Description">Description</label></div>
+          <div class="zcwf_col_fld"><textarea id="Description" name="Description"></textarea></div>
+        </div>
+        <div class="zcwf_row">
+          <div class="zcwf_col_lab"><label for="LEADCF4">Services Inquired</label></div>
+          <div class="zcwf_col_fld">
+            <select class="zcwf_col_fld_slt" id="LEADCF4" name="LEADCF4" data-wf-change="addAriaSelected1517891000001201010" multiple>
+              <option value="Company Incorporation in All countries">Company Incorporation in All countries</option>
+              <option value="Employer of Record (EOR)">Employer of Record (EOR)</option>
+              <option value="PEO &amp; Co-Employment">PEO &amp; Co-Employment</option>
+              <option value="Contractor &amp; Freelancer Hiring">Contractor &amp; Freelancer Hiring</option>
+              <option value="Accounting Outsourcing">Accounting Outsourcing</option>
+              <option value="Payroll Management">Payroll Management</option>
+              <option value="Virtual CFO">Virtual CFO</option>
+              <option value="VAT / GST &amp; Transfer Pricing">VAT / GST &amp; Transfer Pricing</option>
+              <option value="Auditing Services">Auditing Services</option>
+              <option value="Accounts Receivable Management">Accounts Receivable Management</option>
+              <option value="Annual ROC Filings">Annual ROC Filings</option>
+              <option value="Business Setup">Business Setup</option>
+              <option value="Branch Office">Branch Office</option>
+              <option value="Bookkeeping">Bookkeeping</option>
+              <option value="Change in Directors / Shareholders">Change in Directors / Shareholders</option>
+              <option value="Collections Management">Collections Management</option>
+              <option value="DTAA">DTAA</option>
+              <option value="Director Services">Director Services</option>
+              <option value="Dematerialisation">Dematerialisation</option>
+              <option value="DPIIT Registration">DPIIT Registration</option>
+              <option value="ECB">ECB</option>
+              <option value="ESOP / RSU Taxation">ESOP / RSU Taxation</option>
+              <option value="FEMA Consultancy">FEMA Consultancy</option>
+              <option value="Fund Accounting">Fund Accounting</option>
+              <option value="Financial Statement Preparation">Financial Statement Preparation</option>
+              <option value="FRRO Registration">FRRO Registration</option>
+              <option value="FDI Advisory">FDI Advisory</option>
+              <option value="GST consultancy">GST consultancy</option>
+              <option value="GST Refund">GST Refund</option>
+              <option value="Information System Audit">Information System Audit</option>
+              <option value="IEC Registration">IEC Registration</option>
+              <option value="Joint Venture Consultancy">Joint Venture Consultancy</option>
+              <option value="LUT Filing">LUT Filing</option>
+              <option value="MBP-1 Adjudication">MBP-1 Adjudication</option>
+              <option value="MIS Reporting">MIS Reporting</option>
+              <option value="ODI">ODI</option>
+              <option value="Payroll">Payroll</option>
+              <option value="Payment Gateway Consultancy">Payment Gateway Consultancy</option>
+              <option value="RBI Approvals">RBI Approvals</option>
+              <option value="Restructuring">Restructuring</option>
+              <option value="VAT Registration">VAT Registration</option>
+              <option value="Transfer Pricing Consultancy">Transfer Pricing Consultancy</option>
+              <option value="Residency Planning">Residency Planning</option>
+              <option value="Statutory Compliance">Statutory Compliance</option>
+              <option value="Secretarial Compliance">Secretarial Compliance</option>
+              <option value="Semi-Closed Wallet">Semi-Closed Wallet</option>
+              <option value="Tax Planning">Tax Planning</option>
+              <option value="Transfer Pricing">Transfer Pricing</option>
+              <option value="Tax Return">Tax Return</option>
+              <option value="Virtual Office/ Registered Address">Virtual Office/ Registered Address</option>
+              <option value="Zoho Customisation">Zoho Customisation</option>
+              <option value="Newsletter">Newsletter</option>
+              <option value="Spam">Spam</option>
+              <option value="Collaboration Request">Collaboration Request</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <input type="text" style="display:none;" name="aG9uZXlwb3Q" value="">
+        <div class="zcwf_row">
+          <input type="submit" id="formsubmit" class="formsubmit zcwf_button" value="Submit">
+          <input type="reset" class="zcwf_button" name="reset" value="Reset">
+        </div>
+        <span id="wfConfig1517891000001201010" class="wfaWebformConfigAnchor" data-wf-config='{&#34;formId&#34;:&#34;1517891000001201010&#34;,&#34;actiononsubmit&#34;:2,&#34;msgs&#34;:{&#34;validEmail&#34;:&#34;Please enter a valid email address.&#34;,&#34;cannotEmpty&#34;:&#34;cannot be empty.&#34;,&#34;fileUpload&#34;:&#34;Please select a file to upload.&#34;,&#34;cannotNone&#34;:&#34;cannot be none.&#34;},&#34;mndFields&#34;:[{&#34;name&#34;:&#34;Last Name&#34;,&#34;label&#34;:&#34;Last Name&#34;}],&#34;isReCaptchaEnabled&#34;:false,&#34;isNumberFieldUsed&#34;:false,&#34;isCheckboxPresent&#34;:false,&#34;isPrivacyTool&#34;:false,&#34;isInvFieldUsed&#34;:true,&#34;isDateFieldUsed&#34;:false,&#34;type&#34;:0,&#34;bindCaptchaFocusListener&#34;:false,&#34;isCookieConsentFlowEnabled&#34;:true,&#34;isCaptcha&#34;:false,&#34;isfileUp&#34;:false,&#34;isWebformsActionEnabled&#34;:true,&#34;htmlFormName&#34;:&#34;WebToLeads1517891000001201010&#34;,&#34;picklistPresent&#34;:false,&#34;isZLiveDeskTracking&#34;:false}' data-ajax-replace-pending="true"></span>
+      </form>
+    </div>
+  </template>
 
+  <!-- Show the requested page and put its Zoho form on it (must run before the Zoho scripts) -->
   <script>
 (function () {
-  // Show one page, chosen by the address: index.html?page=contact
   var name = new URLSearchParams(window.location.search).get("page") || "home";
+  var titles = { home: "Home", about: "About", services: "Services", accounting: "Accounting", contact: "Contact" };
+  if (!titles.hasOwnProperty(name)) name = "home";
+
   var page = document.querySelector('[data-page="' + name + '"]');
-  if (!page) { name = "home"; page = document.querySelector('[data-page="home"]'); }
   page.hidden = false;
-  var link = document.querySelector('#nav a[href="?page=' + name + '"]');
-  if (link) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
-  var titles = { home: "Home", about: "About", services: "Services", accounting: "Accounting", contact: "Contact", "thank-you": "Thank you" };
   document.title = titles[name] + " | VJM Global";
-})();
+  var link = document.querySelector('#nav a[href="?page=' + name + '"]');
+  link.classList.add("active");
+  link.setAttribute("aria-current", "page");
 
-(function () {
-  "use strict";
+  var slot = page.querySelector("[data-form]");
+  if (slot) slot.appendChild(document.getElementById(slot.dataset.form).content.cloneNode(true));
 
-  // Mobile menu
   var btn = document.querySelector(".menu-btn");
   var nav = document.getElementById("nav");
   btn.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
-    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-expanded", String(nav.classList.toggle("open")));
   });
-
   document.querySelector("[data-year]").textContent = new Date().getFullYear();
-
-  var cfg = window.ZOHO_CONFIG;
-  var configured = [cfg.xnQsjsdp, cfg.xmIwtLD, cfg.actionType, cfg.pageUrlField]
-    .every(function (v) { return v && v.indexOf("PASTE_") !== 0; });
-
-  function el(tag, attrs, text) {
-    var node = document.createElement(tag);
-    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
-    if (text) node.textContent = text;
-    return node;
-  }
-
-  function hidden(form, name, value) {
-    var input = el("input", { type: "hidden", name: name });
-    input.value = value;
-    form.appendChild(input);
-    return input;
-  }
-
-  function field(form, label, name, type, required, max) {
-    var wrap = el("label", {}, label + (required ? " *" : ""));
-    var input = el(type === "textarea" ? "textarea" : "input", { name: name, maxlength: max });
-    if (type === "textarea") input.rows = 3;
-    else input.type = type;
-    input.required = required;
-    wrap.appendChild(input);
-    form.appendChild(wrap);
-  }
-
-  // One form definition, used on every page that has data-lead-form
-  document.querySelectorAll("[data-lead-form]").forEach(function (box) {
-    if (cfg.iframeSrc) {
-      // Only the visible page gets an iframe. The Zoho script below sends it this page's URL.
-      if (box.closest(".page").hidden) return;
-      box.appendChild(el("iframe", {
-        src: cfg.iframeSrc, title: box.dataset.heading,
-        width: "100%", height: "600", style: "border:0; background:#fff;"
-      }));
-      return;
-    }
-
-    var form = el("form", {
-      action: cfg.action, method: "POST", "accept-charset": "UTF-8", class: "lead-form"
-    });
-    form.appendChild(el("h2", {}, box.dataset.heading));
-
-    hidden(form, "xnQsjsdp", cfg.xnQsjsdp);
-    hidden(form, "zc_gad", "");
-    hidden(form, "xmIwtLD", cfg.xmIwtLD);
-    hidden(form, "actionType", cfg.actionType);
-    hidden(form, "returnURL", new URL("?page=thank-you", window.location.href).href);
-    var pageUrl = hidden(form, cfg.pageUrlField, window.location.href);
-
-    field(form, "Name", "Last Name", "text", true, 80);
-    field(form, "Email", "Email", "email", true, 100);
-    field(form, "Phone", "Phone", "tel", true, 30);
-    field(form, "Company", "Company", "text", true, 200);
-    field(form, "Message", "Description", "textarea", false, 2000);
-
-    form.appendChild(el("button", { type: "submit", class: "btn" }, "Submit"));
-    var status = el("p", { class: "form-status", role: "status" });
-    form.appendChild(status);
-
-    form.addEventListener("submit", function (e) {
-      // Read the address again at submit time (it may include ?utm_... or #section)
-      pageUrl.value = window.location.href.slice(0, 450);
-
-      if (!configured) {
-        e.preventDefault();
-        status.textContent = "Test mode: nothing was sent. Page URL captured from " +
-          box.dataset.leadForm + ": " + pageUrl.value;
-      }
-    });
-
-    box.appendChild(form);
-  });
 })();
   </script>
 
-  <!-- Zoho scripts. The second one answers an embedded Zoho iframe with this page's URL.
-       Both origins are for your sandbox form; change them when you move to live. -->
+  <!-- Zoho scripts. Do not remove. -->
   <script src="https://crm.zohopublic.in/crm/WebFormConsentBannerServlet?consent_type=no_consent"></script>
-  <script src="https://crmsandbox.zoho.in/crm/WebformScriptServlet?action=iframepostmsg" data-crm-origin="https://crmsandbox.zoho.in" data-redirect-origin="https://crm.zohopublic.in"></script>
+  <script src="https://crm.zoho.in/crm/javascript/webform-runtime.js"></script>
+
+  <!-- Lead Capture Page Url -->
+  <script>
+(function () {
+  // The name="..." of the "Lead Capture Page Url" field in Zoho's HTML code, for example "LEADCF5".
+  // While this is empty, the URL is added to the end of Description instead.
+  var PAGE_URL_FIELD = "";
+
+  var LABEL = "Lead Capture Page Url: ";
+  var slot = document.querySelector(".page:not([hidden]) [data-form]");
+  if (!slot) return;
+  var form = slot.querySelector("form");
+
+  // Added after Zoho's script, so it runs after Zoho's own checks on submit
+  form.addEventListener("submit", function (e) {
+    if (e.defaultPrevented) return;          // a required field is missing
+    var url = window.location.href.slice(0, 450);
+
+    if (PAGE_URL_FIELD) {
+      var input = form.elements[PAGE_URL_FIELD];
+      if (!input) {
+        input = document.createElement("input");
+        input.type = "hidden";
+        input.name = PAGE_URL_FIELD;
+        form.appendChild(input);
+      }
+      input.value = url;
+    } else {
+      var box = form.elements["Description"];
+      var text = box.value.split(LABEL)[0].trim();
+      box.value = (text ? text + "\n\n" : "") + LABEL + url;
+    }
+  });
+
+  // Zoho visit/submit analytics for the form on this page
+  var analytics = document.createElement("script");
+  analytics.id = "wf_anal";
+  analytics.src = document.getElementById(slot.dataset.form).dataset.analytics;
+  form.appendChild(analytics);
+})();
+  </script>
 </body>
 </html>
